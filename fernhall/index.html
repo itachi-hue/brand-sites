@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernhall | Vendor credit and duplicate-payment recovery</title>
+<meta name="description" content="Fernhall reviews three years of your accounts payable history for duplicate payments and unapplied vendor credits. Contingency fee of 25% of what is recovered, nothing upfront.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231b2e44'/%3E%3Cpath d='M16 25V8M16 12l-5-3M16 12l5-3M16 17l-6-3M16 17l6-3M16 22l-4-2M16 22l4-2' stroke='%238fb996' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --ink:#18232e; --muted:#56616c; --line:#dfe3e1;
+  --navy:#1b2e44; --fern:#3f7a4f; --btn:#1b2e44; --btn-ink:#ffffff; --tint:#eef3ef;
+  --serif:"Iowan Old Style","Charter","Bitstream Charter",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#10161c; --surface:#172029; --ink:#e4e8ec; --muted:#a0abb5; --line:#26323d;
+    --navy:#c9d6e3; --fern:#8fb996; --btn:#8fb996; --btn-ink:#0f1a13; --tint:#17241c;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);font-variant-numeric:tabular-nums}
+a{color:var(--fern)}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font:600 20px/1 var(--serif);color:var(--navy);text-decoration:none;letter-spacing:.02em}
+.top a.small{font-size:14px;color:var(--muted);text-decoration:none}
+.rule{height:3px;background:linear-gradient(90deg,var(--navy) 0 60%,var(--fern) 60%);border-radius:2px}
+.hero{padding:48px 0 44px}
+.eyebrow{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--fern);font-weight:600;margin:0 0 14px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0;color:var(--navy)}
+h1{font-size:clamp(32px,5.4vw,50px);max-width:20ch}
+h2{font-size:clamp(24px,3.4vw,30px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+.lede{font-size:18.5px;color:var(--muted);max-width:60ch;margin:20px 0 28px}
+.btn{display:inline-block;background:var(--btn);color:var(--btn-ink);text-decoration:none;font-weight:600;padding:14px 22px;border-radius:6px}
+.btn:hover{opacity:.92}
+.terms{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.terms li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:14.5px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:700px){.cols{grid-template-columns:1fr}}
+ul.clean{padding-left:1.1em;margin:8px 0}
+ul.clean li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:10px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--navy);white-space:nowrap}
+@media (max-width:520px){th,td{display:block;padding:4px 0}th{padding-top:12px}td{border-bottom:1px solid var(--line);padding-bottom:12px}tr th{border-bottom:0}}
+.est{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;margin-top:18px}
+.est label{display:block;font-weight:600;margin-bottom:8px}
+.est input{font:inherit;font-size:18px;width:100%;max-width:320px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.est dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:18px 0 0}
+.est dt{color:var(--muted)}
+.est dd{margin:0;font-weight:600;text-align:right;max-width:200px}
+.small{font-size:14px;color:var(--muted)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s,decimal-leading-zero);font:600 22px/1.2 var(--serif);color:var(--fern);grid-row:span 2}
+.steps p{margin:0;color:var(--muted)}
+.fee{background:var(--tint);border-radius:10px;padding:22px;margin-top:16px}
+.fee .amt{font:600 30px/1.1 var(--serif);color:var(--navy);margin-bottom:8px}
+.fee p{margin:6px 0 0;color:var(--muted)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0 20px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;padding:16px 28px 16px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:12px;font-size:22px;color:var(--muted)}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 16px;color:var(--muted)}
+.cta{text-align:center;padding:56px 0}
+.cta p{color:var(--muted);max-width:52ch;margin:12px auto 24px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer p{margin:6px 0}
+h1,h2{text-wrap:balance}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="#" aria-label="Fernhall home">
+    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#1b2e44"/><path d="M16 25V8M16 12l-5-3M16 12l5-3M16 17l-6-3M16 17l6-3M16 22l-4-2M16 22l4-2" stroke="#8fb996" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    Fernhall
+  </a>
+  <a class="small" href="mailto:vivek@tryfernhall.com?subject=Fernhall%20-%2020-min%20call">Book a call</a>
+</header>
+<div class="rule" role="presentation"></div>
+
+<main>
+<div class="hero">
+  <p class="eyebrow">Accounts payable recovery</p>
+  <h1>Recover cash your vendors already owe you.</h1>
+  <p class="lede">Duplicate payments, unapplied credits, missed rebates and pricing errors. We review three years of your AP history, claim what you're owed, and keep 25% of what's actually recovered. There's no upfront fee, and if we recover nothing, you owe nothing.</p>
+  <a class="btn" href="mailto:vivek@tryfernhall.com?subject=Fernhall%20-%2020-min%20call">Book a 20-min call</a>
+  <ul class="terms" aria-label="Key terms">
+    <li>25% contingency</li><li>No upfront fee</li><li>3-year lookback</li><li>You approve every claim</li>
+  </ul>
+</div>
+
+<section aria-labelledby="size">
+  <h2 id="size">How much is typically there</h2>
+  <p>Recovery audit firms commonly use about <strong>0.1% of total accounts payable spend</strong> as a benchmark for what can be recovered. apexanalytix, one of the larger firms in this field, calls it "a common benchmark" (<a href="https://www.apexanalytix.com/resources/blog/recovery-audit-cost/" rel="noopener">apexanalytix, recovery audit cost</a>). That's an industry figure, not a promise. Your number could be higher, lower, or zero.</p>
+  <div class="est">
+    <label for="spend">Your annual AP spend (USD)</label>
+    <input id="spend" inputmode="numeric" value="50,000,000" aria-describedby="estnote">
+    <dl aria-live="polite">
+      <dt>0.1% benchmark</dt><dd id="o-bench">$50,000</dd>
+      <dt>Our fee (25%)</dt><dd id="o-fee">$12,500</dd>
+      <dt>You keep (75%)</dt><dd id="o-keep">$37,500</dd>
+    </dl>
+    <p class="small" id="estnote">This is an illustration using the industry benchmark above. It isn't an estimate of what we'll find for you.</p>
+  </div>
+</section>
+
+<section aria-labelledby="who">
+  <h2 id="who">Who it's for</h2>
+  <div class="cols">
+    <div>
+      <ul class="clean">
+        <li>US distributors, manufacturers, and multi-site operators</li>
+        <li>Roughly $20M–$500M in annual revenue</li>
+        <li>Finance leads: Controller, VP Finance, CFO</li>
+      </ul>
+      <p class="small">The large recovery-audit firms mostly serve big enterprises. We focus on the mid-market.</p>
+    </div>
+    <table>
+      <tr><th scope="row">Distributors</th><td>Vendor rebates and return credits that were granted but never applied</td></tr>
+      <tr><th scope="row">Manufacturers</th><td>Invoiced prices that don't match contract or quote, plus freight and surcharge errors</td></tr>
+      <tr><th scope="row">Multi-site</th><td>The same invoice paid by two locations, or one vendor set up twice in the vendor master</td></tr>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="how">
+  <h2 id="how">How it works</h2>
+  <ol class="steps">
+    <li><h3>You send exports and sign an authorization</h3><p>You send three years of AP payment history and your vendor master as spreadsheet exports, with no ERP login needed. You also sign a letter of authorization so vendors will share statements with us.</p></li>
+    <li><h3>We find and verify</h3><p>We check for duplicates across invoice numbers, amounts, dates and vendors. We request statements from your top ~100 vendors, reconcile them against your records, and draft a claim for each confirmed item. You approve each claim before it's sent, and you can exclude any vendor.</p></li>
+    <li><h3>You recover, then we invoice</h3><p>Most recoveries come as a deduction on your next payment to that vendor, usually within 2–6 weeks. We track every claim until it's paid and invoice our 25% only once a credit is applied or cash has arrived.</p></li>
+  </ol>
+</section>
+
+<section aria-labelledby="pricing">
+  <h2 id="pricing">Pricing</h2>
+  <div class="fee">
+    <div class="amt">25% of what's recovered</div>
+    <p>There's no upfront fee and no hourly billing. The lookback is three years. We invoice only after money is back with you, as an applied credit or a received payment. If nothing is recovered, you pay nothing.</p>
+  </div>
+</section>
+
+<section aria-labelledby="need">
+  <h2 id="need">What we need from you</h2>
+  <ul class="clean">
+    <li><strong>AP payment history, 3 years:</strong> vendor, invoice number, invoice date, amount, payment date, and payment reference, exported to CSV or Excel</li>
+    <li><strong>Vendor master:</strong> vendor names, IDs, addresses and remit-to details</li>
+    <li><strong>A signed letter of authorization</strong> and your letterhead for statement requests</li>
+    <li><strong>One AP contact</strong> for about an hour a week to answer questions and approve claims</li>
+  </ul>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">Honest answers</h2>
+  <details><summary>Will this strain our vendor relationships?</summary><p>Statement requests are a routine part of accounts payable. You choose which vendors we contact, you can exclude strategic ones, and every claim goes out only after you approve it.</p></details>
+  <details><summary>How do you handle our financial data?</summary><p>We sign an NDA before receiving anything. We work only from exports, never a login to your systems. We use the data only for this review and delete it when the engagement ends, or sooner if you ask.</p></details>
+  <details><summary>Our AP team is careful. Will you find anything?</summary><p>Possibly not. The 0.1% figure is an industry benchmark, and a well-run team may have less to recover. Because we're paid only on recovered cash, that risk is ours, not yours.</p></details>
+  <details><summary>Who are you?</summary><p>Fernhall is new, and Vivek runs it. Matching and reconciliation are done with software, including AI tools, and a person checks every claim before you see it. We don't have client results to show you yet, which is part of why the fee is purely contingent.</p></details>
+  <details><summary>What exactly counts as "recovered"?</summary><p>Credits applied to your account and payments you've received, from claims we identified and you approved. Items your team had already found or was already pursuing before we started are excluded. We'll put that in writing.</p></details>
+</section>
+
+<div class="cta">
+  <h2>Find out whether it's worth a look</h2>
+  <p>In 20 minutes we'll cover your AP volume, systems and vendor mix, and give you a straight answer on whether a review is likely to pay off.</p>
+  <a class="btn" href="mailto:vivek@tryfernhall.com?subject=Fernhall%20-%2020-min%20call">Book a 20-min call</a>
+</div>
+</main>
+
+<footer>
+  <p><strong>Fernhall</strong>. Founder contact: Vivek Rao, <a href="mailto:vivek@tryfernhall.com">vivek@tryfernhall.com</a></p>
+  <p>1856 McAllister St, San Francisco, CA 94115</p>
+  <p><strong>Privacy:</strong> This site uses no cookies, trackers or analytics. If you email us or book a call, we use your details only to reply and won't sell or share them. Client financial data is covered by NDA and deleted at the end of the engagement. If we emailed you, we found your work address in public business sources. Reply "stop" and we won't email you again, or ask us to delete what we hold about you.</p>
+</footer>
+</div>
+<script>
+(function(){
+  var i=document.getElementById('spend'); if(!i) return;
+  var f=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
+  function u(){
+    var v=parseFloat(String(i.value).replace(/[^0-9.]/g,''))||0;
+    var b=v*0.001;
+    document.getElementById('o-bench').textContent=f(b);
+    document.getElementById('o-fee').textContent=f(b*0.25);
+    document.getElementById('o-keep').textContent=f(b*0.75);
+  }
+  i.addEventListener('input',u);
+  i.addEventListener('blur',function(){var v=parseFloat(String(i.value).replace(/[^0-9.]/g,''));if(v)i.value=Math.round(v).toLocaleString('en-US');});
+  u();
+})();
+</script>
+</body>
+</html>

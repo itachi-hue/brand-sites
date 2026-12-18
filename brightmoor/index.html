@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brightmoor | Email deliverability for Shopify brands</title>
+<meta name="description" content="Brightmoor checks whether your Shopify store's emails reach the inbox and whether your Klaviyo flows fire, then fixes what's broken. The check is free.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151a17" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5c46'/%3E%3Cpath d='M8 21a8 8 0 0 1 16 0' fill='none' stroke='%23f2c46d' stroke-width='3'/%3E%3Cpath d='M6 24h20' stroke='%23f7f3ec' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f7f3ec; --surface:#fffdf9; --ink:#1d2420; --muted:#5b645e; --line:#e3dccf;
+  --accent:#1f5c46; --accent-ink:#ffffff; --sun:#8a5a12; --soft:#eef3ee;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#151a17; --surface:#1c2320; --ink:#ebe7df; --muted:#a7afa9; --line:#2f3934;
+    --accent:#7cc4a4; --accent-ink:#0f1a15; --sun:#f2c46d; --soft:#1f2a25;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans)}
+a{color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;font:600 20px/1 var(--serif);color:var(--ink);text-decoration:none;letter-spacing:.2px}
+.brand svg{flex:none}
+.top a.small{font-size:15px;color:var(--muted);text-decoration:none}
+.top a.small:hover{color:var(--accent)}
+.hero{padding:40px 0 48px}
+.eyebrow{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0}
+h1{font-size:clamp(32px,5.6vw,50px);max-width:20ch}
+h2{font-size:clamp(25px,3.6vw,32px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px}
+.lede{font-size:19px;color:var(--muted);max-width:60ch;margin:20px 0 28px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;padding:14px 22px;border-radius:10px}
+.btn:hover{filter:brightness(1.08)}
+.link{margin-left:16px;font-weight:500}
+@media (max-width:520px){.link{display:block;margin:14px 0 0}}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.note{background:var(--soft);border-left:3px solid var(--accent);padding:16px 18px;border-radius:0 10px 10px 0;font-size:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}}
+ul.clean{padding-left:1.1em;margin:8px 0}
+ul.clean li{margin:6px 0}
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:16px}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px 64px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:600 17px/34px var(--serif);text-align:center}
+.steps{counter-reset:s}
+.steps p{margin:0;color:var(--muted)}
+.price{display:grid;gap:16px;margin-top:20px}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.tier .amt{font:600 22px/1.2 var(--serif);color:var(--accent);margin:2px 0 8px}
+.tier p{margin:0;color:var(--muted)}
+.tier .tag{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--sun);font-weight:600}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 20px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;padding:16px 0;list-style:none;position:relative;padding-right:28px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:13px;font-size:22px;color:var(--muted)}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 16px;color:var(--muted)}
+.cta{text-align:center;padding:56px 0}
+.cta p{color:var(--muted);max-width:52ch;margin:12px auto 24px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer p{margin:6px 0}
+.check{display:grid;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.check li{padding-left:28px;position:relative}
+.check li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;border:2px solid var(--accent)}
+h1,h2{text-wrap:balance}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="#" aria-label="Brightmoor home">
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><path d="M8 21a8 8 0 0 1 16 0" fill="none" stroke="#f2c46d" stroke-width="3"/><path d="M6 24h20" stroke="var(--bg)" stroke-width="2.5"/></svg>
+    Brightmoor
+  </a>
+  <a class="small" href="mailto:vivek@trybrightmoor.com?subject=Brightmoor%20-%2020-min%20call">Book a call</a>
+</header>
+
+<main>
+<div class="hero">
+  <p class="eyebrow">For Shopify brands on Klaviyo</p>
+  <h1>Get your emails into the inbox, and make sure your flows actually fire.</h1>
+  <p class="lede">We check your store from the outside: domain authentication, blocklists, where your welcome email lands, and which flows trigger when someone browses and abandons a cart. Then we fix what's broken. The check is free, and the report is yours to keep whether or not you hire us.</p>
+  <a class="btn" href="mailto:vivek@trybrightmoor.com?subject=Brightmoor%20-%2020-min%20call">Book a 20-min call</a>
+  <a class="link" href="#check">What the free check covers</a>
+</div>
+
+<section aria-labelledby="why">
+  <h2 id="why">Why this matters now</h2>
+  <p class="note">Since February 2024, Gmail requires anyone sending 5,000+ emails a day to Gmail addresses to authenticate with SPF and DKIM, publish a DMARC record, support one-click unsubscribe, and keep reported spam below 0.3% (<a href="https://support.google.com/mail/answer/81126" rel="noopener">Google's email sender guidelines</a>). Yahoo has similar rules (<a href="https://senders.yahooinc.com/best-practices/" rel="noopener">Yahoo sender best practices</a>). A store can miss one of these and never get an error message. Its emails just quietly land in spam.</p>
+</section>
+
+<section aria-labelledby="who">
+  <h2 id="who">Who it's for</h2>
+  <div class="grid2">
+    <div>
+      <h3>A good fit</h3>
+      <ul class="clean">
+        <li>US Shopify stores using Klaviyo</li>
+        <li>Roughly $50K–$1M in monthly revenue</li>
+        <li>Brands where email drives repeat orders: supplements, beauty and skincare, apparel, coffee and food, pet</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Probably not a fit</h3>
+      <ul class="clean">
+        <li>Stores on an email platform other than Klaviyo (we work inside Klaviyo)</li>
+        <li>Stores that don't have an email list yet</li>
+        <li>Teams that already have a retention agency they're happy with</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="check" aria-labelledby="checkh">
+  <h2 id="checkh">The free outside-in check</h2>
+  <p>We do all of this without any access to your accounts, the same way a new customer would experience your store. You get one page with screenshots.</p>
+  <ul class="check">
+    <li><strong>Authentication:</strong> are SPF, DKIM and DMARC present and aligned for your sending domain?</li>
+    <li><strong>Blocklists:</strong> is your sending domain on any major blocklist?</li>
+    <li><strong>Placement:</strong> we sign up with test Gmail, Outlook and Yahoo addresses and record whether your welcome email lands in the inbox, Promotions, or spam.</li>
+    <li><strong>Flows:</strong> we browse, add to cart, and abandon checkout, then record which flows fire (welcome, browse, cart, checkout abandonment) and how long each takes.</li>
+    <li><strong>Unsubscribe:</strong> do your emails carry the one-click List-Unsubscribe header that Gmail and Yahoo expect?</li>
+  </ul>
+</section>
+
+<section aria-labelledby="how">
+  <h2 id="how">How it works</h2>
+  <ol class="steps">
+    <li><h3>Free check</h3><p>We run the check above and send you the one-page report. If everything looks healthy, we'll tell you that.</p></li>
+    <li><h3>Fix</h3><p>You add the DNS records we send you, which takes about 10 minutes for whoever manages your domain, and give us a Klaviyo login. We repair authentication, set up suppression and sunset segments so you stop emailing people who never open, build or repair the missing core flows, and add a re-engagement flow.</p></li>
+    <li><h3>Measure</h3><p>We compare the 30 days after the fix with the 30 days before, using numbers from your own Klaviyo account. If you want ongoing help after that, we can manage your campaigns and send you a weekly report.</p></li>
+  </ol>
+</section>
+
+<section aria-labelledby="pricing">
+  <h2 id="pricing">Pricing</h2>
+  <div class="price">
+    <div class="tier"><span class="tag">Step 1</span><h3>Outside-in check</h3><div class="amt">Free</div><p>One page with screenshots. You don't need a call to get it: email your store URL to <a href="mailto:vivek@trybrightmoor.com">vivek@trybrightmoor.com</a>. No obligation afterwards.</p></div>
+    <div class="tier"><span class="tag">Step 2</span><h3>Deliverability and flow fix</h3><div class="amt">$1,500 one-time</div><p>For our first few clients, you pay only if your open rate and flow revenue both rise within 30 days. We'll agree on exactly how that's measured, in writing, before we start.</p></div>
+    <div class="tier"><span class="tag">Optional</span><h3>Ongoing email (and SMS) management</h3><div class="amt">$2,000–$3,000 / month</div><p>Or a lower flat fee plus a share of revenue, measured against a holdout group that doesn't receive our emails. That way you only pay for revenue we can actually show we added.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="need">
+  <h2 id="need">What we need from you</h2>
+  <ul class="clean">
+    <li><strong>For the free check:</strong> nothing but your store's URL. No logins, no call required.</li>
+    <li><strong>For the fix:</strong> a Klaviyo login for us (you pick the role and can remove it at any time), about 10 minutes from whoever manages your DNS, and your brand voice and discount rules.</li>
+    <li><strong>Throughout:</strong> one person who approves flows before they go live. Nothing is sent to your customers without that approval.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">Honest answers</h2>
+  <details><summary>Are you an established agency?</summary><p>No. Brightmoor is new, and we don't have client case studies to show you yet. That's why the check is free and why our first fixes are pay-only-if-it-works. Judge us on the report.</p></details>
+  <details><summary>Who actually does the work?</summary><p>Vivek Rao runs Brightmoor. Much of the checking and drafting is done with software, including AI tools. A person reviews every change before it reaches your account, and nothing goes live without your approval.</p></details>
+  <details><summary>Open rates are unreliable since Apple Mail Privacy Protection. How do you measure?</summary><p>You're right that they are. Apple's privacy feature inflates opens, so we never rely on opens alone. We also track flow revenue, click rate, and where seed emails land (inbox, Promotions or spam). Before any guarantee applies, we agree in writing on which numbers count.</p></details>
+  <details><summary>Can I just take the report and fix it myself?</summary><p>Yes. The report is yours either way. Many of the fixes are DNS records and Klaviyo settings that a capable in-house team can handle.</p></details>
+  <details><summary>What if your check finds nothing wrong?</summary><p>Then the report says so, and we won't try to sell you a fix you don't need. If we contacted you first, it's because we found at least one specific issue, and the report shows you the evidence.</p></details>
+</section>
+
+<div class="cta">
+  <h2>See what your customers' inboxes see</h2>
+  <p>Twenty minutes to walk through your check and decide whether a fix is worth it. There's no deck and no pressure.</p>
+  <a class="btn" href="mailto:vivek@trybrightmoor.com?subject=Brightmoor%20-%2020-min%20call">Book a 20-min call</a>
+</div>
+</main>
+
+<footer>
+  <p><strong>Brightmoor</strong>. Founder contact: Vivek Rao, <a href="mailto:vivek@trybrightmoor.com">vivek@trybrightmoor.com</a></p>
+  <p>1856 McAllister St, San Francisco, CA 94115</p>
+  <p><strong>Privacy:</strong> This site uses no cookies, trackers or analytics. If you email us or book a call, we use your details only to reply and won't sell or share them. If we emailed you, we found your work address in public business sources. Reply "stop" and we won't email you again, or ask us to delete what we hold about you.</p>
+</footer>
+</div>
+</body>
+</html>
